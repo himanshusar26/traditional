@@ -1,0 +1,73 @@
+:root {
+    --royal-gold: #D4AF37;
+    --royal-red: #8B0000;
+    --sand-light: #F5F2ED;
+    --ink: #1A1A1A;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--sand-light);
+    color: var(--ink);
+    scroll-behavior: smooth;
+}
+
+.serif { font-family: 'Cormorant Garamond', serif; }
+.display { font-family: 'Playfair Display', serif; }
+
+.text-royal-gold { color: var(--royal-gold); }
+.text-royal-red { color: var(--royal-red); }
+.bg-royal-red { background-color: var(--royal-red); }
+.bg-sand-light { background-color: var(--sand-light); }
+.bg-ink { background-color: var(--ink); }
+.border-royal-gold { border-color: var(--royal-gold); }
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.oval-mask {
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.poshak-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Reveal Animation on Scroll */
+.reveal {
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--sand-light);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--royal-gold);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--royal-red);
+}
